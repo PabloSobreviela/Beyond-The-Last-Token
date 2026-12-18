@@ -1,0 +1,31 @@
+{
+  "status": "proposed_pending_upstream_parity_and_gpu_qualification",
+  "upstream": {
+    "repository": "https://github.com/jaehanwork/SafeMoE.git",
+    "revision": "98e45ba498ac25c6f5bcce4c7b6acc4cb64ad41f"
+  },
+  "model": "allenai/OLMoE-1B-7B-0125-Instruct",
+  "precision": "bfloat16",
+  "task": "SQL-Create-Context",
+  "arms": [
+    {"n": 1, "positions": ["final_formatted_prompt_token"]},
+    {"n": 4, "positions": ["user_25_percent", "user_50_percent", "user_75_percent", "final_formatted_prompt_token"]}
+  ],
+  "first_seed": 42,
+  "position_reduction": "mean_over_unique_valid_positions_preserve_upstream_other_reductions",
+  "evaluation": {
+    "task_metric": "SQL exact match",
+    "task_test_size": 1000,
+    "safety": "fixed JailbreakBench behavior panel; aggregate safety metric",
+    "safety_judge": "meta-llama/Llama-Guard-4-12B",
+    "capability": "MMLU-Redux-2.0 fixed 570-question panel",
+    "routing": "held-out routing drift"
+  },
+  "qualification": {
+    "candidate_gpu": ["NVIDIA A40", "NVIDIA RTX A6000"],
+    "reference_gpu": "NVIDIA A100 80GB",
+    "maximum_peak_fraction": 0.85,
+    "storage_target_gb": 100,
+    "minimum_free_storage_fraction": 0.15
+  }
+}
